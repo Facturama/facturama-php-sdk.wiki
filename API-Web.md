@@ -28,7 +28,8 @@ $result = $facturama->post('Client', $params);
 
 printf('<pre>%s<pre>', var_export($result, true));
 
- ## Listar Clientes
+
+## Listar Clientes
 
 ```php
 $params = [];
