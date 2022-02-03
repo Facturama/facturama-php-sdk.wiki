@@ -1,7 +1,7 @@
 
 # CFDI 3.3
 
-Dar de alta un cliente
+## Dar de alta un cliente
 
 ```php
 $params = [
