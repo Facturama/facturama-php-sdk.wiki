@@ -46,8 +46,9 @@ $params = [
 $result = $facturama->post('2/cfdis', $params);
 
 printf('<pre>%s<pre>', var_export($result, true));
-
+https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion
 ## Cancelar CFDI
+
 
 ```php
 
@@ -61,3 +62,5 @@ $params = [
 $result = $facturama->delete('Cfdi/'.$CfdiId, $params);
 printf('CFDI Cancelado Correctamente Id: %s',$CfdiId);
 printf('<pre>%s<pre>', var_export($result, true));
+
+##
