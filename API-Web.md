@@ -1,5 +1,47 @@
-
 # CFDI 3.3
+
+## Crear Nuevo Cliente
+
+```php
+
+require __DIR__.'/../../vendor/autoload.php';
+
+$facturama = new Facturama\Client('USER', 'PASSWORD');
+
+$params = [
+  'Address' => [
+    'Street' => 'St One ',
+    'ExteriorNumber' => '15',
+    'InteriorNumber' => '12',
+    'Neighborhood' => 'Lower Manhattan, ',
+    'ZipCode' => 'sample string 5',
+    'Locality' => 'sample string 6',
+    'Municipality' => 'sample string 7',
+    'State' => 'sample string 8',
+    'Country' => 'MX',
+  ],
+  'Rfc' => 'XEXX010101000',
+  'Name' => 'Test Test',
+  'Email' => 'test@facturma.com',
+];
+$result = $facturama->post('Client', $params);
+
+printf('<pre>%s<pre>', var_export($result, true));
+
+## Listar Clientes
+```php
+$params = [];
+$result = $facturama->get('Client', $params);
+printf('<pre>%s<pre>', var_export($result, true));
+
+## Eliminar Clliente
+```php
+$clientId = 'TGpJ_Ko32_ZSEPBcZXRnRw2';
+
+$result = $facturama->delete('Client/'.$clientId);
+printf('<pre>%s<pre>', var_export($result, true));
+
+
 
 ## Crear CFDI
 
