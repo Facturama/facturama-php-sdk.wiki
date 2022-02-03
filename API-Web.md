@@ -27,7 +27,7 @@ $params = [
 $result = $facturama->post('Client', $params);
 
 printf('<pre>%s<pre>', var_export($result, true));
-
+```
 
 ## Listar Clientes
 
@@ -35,13 +35,60 @@ printf('<pre>%s<pre>', var_export($result, true));
 $params = [];
 $result = $facturama->get('Client', $params);
 printf('<pre>%s<pre>', var_export($result, true));
+```
 
 ## Eliminar Clliente
+
 ```php
 $clientId = 'TGpJ_Ko32_ZSEPBcZXRnRw2';
 
 $result = $facturama->delete('Client/'.$clientId);
 printf('<pre>%s<pre>', var_export($result, true));
+```
+
+## Editar Cliente
+
+```php
+
+$clientId='g_9TsFvMW4Dsbm6FEhHy7g2';
+
+$body = [
+  'Id' => $clientId,
+  'CfdiUse' => '',
+  'Rfc' => 'XEXX010101000',
+  'Name' => 'Test Tes',
+  'Email' => 'test@facturma.com',
+  'Address' => [
+    'Street' => 'St One',
+    'ExteriorNumber' => '123,
+    'InteriorNumber' => '123',
+    'Neighborhood' => 'Lowe Manhattan',
+    'ZipCode' => '00000',
+    'Locality' => 'Sample string',
+    'Municipality' => 'Sample string',
+    'State' => 'Sample string',
+    'Country' => 'MX',
+  ]
+
+];
+
+$result = $facturama->put('Client/'.$clientId, $body);
+```
+## Obtener cliente filtrado por RFC
+
+```php
+$params = ['keyword'=>'XAXX010101000'];
+$result = $facturama->get('Client', $params);
+printf('<pre>%s<pre>', var_export($result, true));
+```
+
+## Obtener cliente filtrado por ID
+
+```php
+$params = ['id'=>'qtdfm90zYoDxJ5pc4MDptA2'];
+$result = $facturama->get('Client', $params);
+printf('<pre>%s<pre>', var_export($result, true));
+```
 
 
 
@@ -91,8 +138,9 @@ $result = $facturama->post('2/cfdis', $params);
 
 printf('<pre>%s<pre>', var_export($result, true));
 https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion
-## Cancelar CFDI
+```
 
+## Cancelar CFDI
 
 ```php
 
