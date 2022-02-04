@@ -191,6 +191,13 @@ printf('<pre>%s<pre>', var_export($result, true));
 ```
 
 ## Cancelar CFDI
+Consulta la guía en el siguiente link: https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion
+
+Datos en parametros:
+type=(issued | payroll)
+motive=(01 | 02 | 03 | 04)
+uuidReplacement=(UUID | null)
+
 
 ```php
 
@@ -198,7 +205,7 @@ $CfdiId = 'sniJoQdMCaa1c3M_7TLjIQ2';
 $params = [
     'type' => 'issued',
     'motive'=>'01',
-    'uuidReplacement'=>null
+    'uuidReplacement'=>'null'
 ];
 
 $result = $facturama->delete('Cfdi/'.$CfdiId, $params);
@@ -220,5 +227,25 @@ printf('<pre>%s<pre>', var_export(true));
 
 ```
 
-##
+## Obtener CFDI con keyword
+```php
+$params = [
+    'type' => 'issued',
+    'keyword' => 'Expresion en Software',
+    'status' => 'active',
+];
+$result = $facturama->get('/Cfdi', $params);
+printf('<pre>%s<pre>', var_export($result, true));
+```
+## Enviar CFDI por email
+```php
+$body = [];
+$params = [
+'cfdiType' => 'issued',
+'cfdiId' => '7eo51BvzV-E16gBx3nnxfQ2',
+'email' => 'correo_de_ejemplo@ekemplo.com',
+];
 
+$result = $facturama->post('Cfdi', $body, $params);
+printf('<pre>%s<pre>', var_export($result, true));
+```
