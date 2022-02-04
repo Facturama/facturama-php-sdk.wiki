@@ -91,7 +91,6 @@ printf('<pre>%s<pre>', var_export($result, true));
 ```
 
 
-
 ## Crear CFDI
 
 ```php
