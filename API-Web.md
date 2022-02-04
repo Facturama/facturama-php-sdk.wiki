@@ -49,7 +49,6 @@ printf('<pre>%s<pre>', var_export($result, true));
 ## Editar Cliente
 
 ```php
-
 $clientId='g_9TsFvMW4Dsbm6FEhHy7g2';
 
 $body = [
@@ -78,6 +77,7 @@ $result = $facturama->put('Client/'.$clientId, $body);
 
 ```php
 $params = ['keyword'=>'XAXX010101000'];
+
 $result = $facturama->get('Client', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
@@ -86,10 +86,62 @@ printf('<pre>%s<pre>', var_export($result, true));
 
 ```php
 $params = ['id'=>'qtdfm90zYoDxJ5pc4MDptA2'];
+
 $result = $facturama->get('Client', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
+## Agregar Producto
 
+```php
+$params = [
+            "Unit" => "Servicio",
+            "UnitCode" => "E48",
+            "IdentificationNumber" => "ST001",
+            "Name" => "Soporte Técnico",
+            "Description" => "Mantenimiento de pc, estaciones de trabajo o portátiles",
+            "Price" => 200.0,
+            "CodeProdServ" => "81112307",
+            "CuentaPredial" => "123",
+            "Taxes" => [
+                [
+                    "Name" => "IVA",
+                    "Rate" => 0.16,
+                    "IsRetention" => false,
+                    "IsFederalTax" => false
+                ]
+            ]
+    ];
+
+    $result = $facturama->post('product', $params);
+    printf('<pre>%s<pre>', var_export($result, true));
+```
+
+## Listar Productos
+
+```php
+$params = [];
+
+$result = $facturama->get('Product', $params);
+printf('<pre>%s<pre>', var_export($result, true));
+```
+
+## Obtener producto por ID
+
+```php
+$params = ['id'=>'UP3Vc7l8qicNmzEivvTy2A2'];
+
+$result = $facturama->get('Product', $params);
+printf('<pre>%s<pre>', var_export($result, true));
+```
+
+## Eliminar Producto
+
+```php
+$clientId = 'TGpJ_Ko32_ZSEPBcZXRnRw2';
+
+$result = $facturama->delete('Product'.$clientId);
+printf('<pre>%s<pre>', var_export($result, true));
+```
 
 ## Crear CFDI
 
@@ -136,7 +188,6 @@ $params = [
 $result = $facturama->post('2/cfdis', $params);
 
 printf('<pre>%s<pre>', var_export($result, true));
-https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion
 ```
 
 ## Cancelar CFDI
