@@ -128,9 +128,9 @@ printf('<pre>%s<pre>', var_export($result, true));
 ## Obtener producto por ID
 
 ```php
-$params = ['id'=>'UP3Vc7l8qicNmzEivvTy2A2'];
+$id='UP3Vc7l8qicNmzEivvTy2A2';
 
-$result = $facturama->get('Product', $params);
+$result = $facturama->get('Product/'.$id);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
@@ -139,7 +139,7 @@ printf('<pre>%s<pre>', var_export($result, true));
 ```php
 $clientId = 'TGpJ_Ko32_ZSEPBcZXRnRw2';
 
-$result = $facturama->delete('Product'.$clientId);
+$result = $facturama->delete('Product/'.$clientId);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
@@ -202,7 +202,23 @@ $params = [
 ];
 
 $result = $facturama->delete('Cfdi/'.$CfdiId, $params);
-printf('CFDI Cancelado Correctamente Id: %s',$CfdiId);
 printf('<pre>%s<pre>', var_export($result, true));
+```
+## Descargar factura
+
+```php
+
+$format = 'pdf';  //Formato del archivo a obtener(pdf,Xml,html)
+$type = 'issued'; // Tipo de comprobante a obtener (payroll | received | issued)
+$id = 'OwMgofF7ZDEM60gerUXudw2'; // Identificador unico de la factura
+$params = [];
+$result = $facturama->get('cfdi/'.$format.'/'.$type.'/'.$id, $params);
+$myfile = fopen('factura'.$id.'.'.$format, 'a+');
+fwrite($myfile, base64_decode(end($result)));
+fclose($myfile);
+printf('<pre>%s<pre>', var_export(true));
+
+```
 
 ##
+
