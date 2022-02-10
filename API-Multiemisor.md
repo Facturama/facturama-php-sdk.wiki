@@ -1,5 +1,5 @@
-# CFDI 3.3
-
+# CSD (Certificado de los Sellos Digitales)
+Para poder emitir facturas es importante contar con los CSD de cada Emisor.
 Puedes Consultar mas información en el siguiente link: https://apisandbox.facturama.mx/guias/api-multi/proceso-facturacion
 
 ## Cargar CSDs
@@ -15,9 +15,17 @@ $params = [
 
 $lstNameIds = $facturama->post('api-lite/csds', $params );
 
-
 ```
-## Creacion de un CFDI
+
+## Eliminar CSDS
+
+```php
+$rfc='EKU9003173C9';
+$result = $facturama->delete('api-lite/csds/' .$rfc );
+printf('<pre>%s<pre>', var_export($result, true));
+```
+
+## Creacion de un CFDI 3.3
 
 ```php
 $params = [
@@ -78,18 +86,35 @@ printf('<pre>%s<pre>', var_export($result, true));
 
 ```
 
-## cancelar CFDI
+## cancelar CFDI 
 
 ```php
 $CfdiId='9DLXTRINxFpHGLGEDWu23g2';
 
-$params = [
-     'motive'=>'02',
-     'uuidReplacement'=>'null'
+$params = 
+[
+    'motive'=>'02',
+    'uuidReplacement'=>'null'
 ];
 
-$result = $facturama->delete('api-lite/cfdis/'.$CfdiId, $params);  
-printf('CFDI Cancelado Corractamente Id: %s',$CfdiId );
+$result = $facturama->delete('api-lite/cfdis/'.$CfdiId, $params);
 printf('<pre>%s<pre>', var_export($result, true));
 
 ```
+
+## Descarga xml
+```php
+$format = 'xml';  //Formato del archivo a obtener(pdf,Xml,html)
+$type = 'issuedLite'; // Tipo de comprobante a obtener (payroll | received | issued)
+$id = 'OwMgofF7ZDEM60gerUXudw2'; // Identificador único de la factura
+$params = [];
+
+$result = $facturama->get('cfdi/'.$format.'/'.$type.'/'.$id, $params);
+$myfile = fopen('factura'.$id.'.'.$format, 'a+');
+
+fwrite($myfile, base64_decode(end($result)));
+fclose($myfile);
+printf('<pre>%s<pre>', var_export(true));
+```
+
+
