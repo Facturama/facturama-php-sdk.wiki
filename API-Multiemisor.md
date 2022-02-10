@@ -86,7 +86,7 @@ printf('<pre>%s<pre>', var_export($result, true));
 
 ```
 
-## cancelar CFDI 
+## Cancelar CFDI 
 
 ```php
 $CfdiId='9DLXTRINxFpHGLGEDWu23g2';
