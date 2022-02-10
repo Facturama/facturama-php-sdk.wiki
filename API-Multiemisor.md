@@ -105,7 +105,7 @@ printf('<pre>%s<pre>', var_export($result, true));
 ## Descarga xml
 ```php
 $format = 'xml';  //Formato del archivo a obtener(pdf,Xml,html)
-$type = 'issuedLite'; // Tipo de comprobante a obtener (payroll | received | issued)
+$type = 'issuedLite'; // Tipo de comprobante
 $id = 'OwMgofF7ZDEM60gerUXudw2'; // Identificador único de la factura
 $params = [];
 
