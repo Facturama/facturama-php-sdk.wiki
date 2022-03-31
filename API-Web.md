@@ -1,6 +1,7 @@
-# CFDI 3.3
+# Operaciones generales del CFDI
 
-## Crear Nuevo Cliente
+## Clientes
+### Crear Nuevo Cliente
 
 ```php
 
@@ -29,7 +30,7 @@ $result = $facturama->post('Client', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
-## Listar Clientes
+### Listar Clientes
 
 ```php
 $params = [];
@@ -37,7 +38,7 @@ $result = $facturama->get('Client', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
-## Eliminar Clliente
+### Eliminar Clliente
 
 ```php
 $clientId = 'TGpJ_Ko32_ZSEPBcZXRnRw2';
@@ -46,7 +47,7 @@ $result = $facturama->delete('Client/'.$clientId);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
-## Editar Cliente
+### Editar Cliente
 
 ```php
 $clientId='g_9TsFvMW4Dsbm6FEhHy7g2';
@@ -73,7 +74,7 @@ $body = [
 
 $result = $facturama->put('Client/'.$clientId, $body);
 ```
-## Obtener cliente filtrado por RFC
+### Obtener cliente filtrado por RFC
 
 ```php
 $params = ['keyword'=>'XAXX010101000'];
@@ -82,7 +83,7 @@ $result = $facturama->get('Client', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
-## Obtener cliente filtrado por ID
+### Obtener cliente filtrado por ID
 
 ```php
 $params = ['id'=>'qtdfm90zYoDxJ5pc4MDptA2'];
@@ -90,7 +91,9 @@ $params = ['id'=>'qtdfm90zYoDxJ5pc4MDptA2'];
 $result = $facturama->get('Client', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
-## Agregar Producto
+
+## Productos
+### Agregar Producto
 
 ```php
 $params = [
@@ -116,7 +119,7 @@ $params = [
     printf('<pre>%s<pre>', var_export($result, true));
 ```
 
-## Listar Productos
+### Listar Productos
 
 ```php
 $params = [];
@@ -125,7 +128,7 @@ $result = $facturama->get('Product', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
-## Obtener producto por ID
+### Obtener producto por ID
 
 ```php
 $id='UP3Vc7l8qicNmzEivvTy2A2';
@@ -134,7 +137,7 @@ $result = $facturama->get('Product/'.$id);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
-## Eliminar Producto
+### Eliminar Producto
 
 ```php
 $clientId = 'TGpJ_Ko32_ZSEPBcZXRnRw2';
@@ -143,7 +146,8 @@ $result = $facturama->delete('Product/'.$clientId);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
-## Crear CFDI
+## CFDI 3.3
+### CFDI 3.3 - Tipo Ingreso
 
 ```php
 $params = [
@@ -189,6 +193,60 @@ $result = $facturama->post('2/cfdis', $params);
 
 printf('<pre>%s<pre>', var_export($result, true));
 ```
+
+### CFDI 3.3 - Tipo Egreso
+
+```php
+$params = [
+    'ExpeditionPlace' => '78140',
+    'Folio' => '100',
+    'Currency' => 'MXN',
+    'CfdiType' => 'E',
+    'NameId'=>'2',
+    'PaymentForm' => '03',
+    'PaymentMethod' => 'PUE',
+    'Receiver' => [
+           'Rfc' => 'XAXX010101000',
+           'Name' => 'PUBLICO GENERAL',
+           'CfdiUse' => 'G02',
+         ],
+    'Items' => [
+       [
+            'Quantity' => 1.0,
+            'ProductCode' => '46191500',
+            'Description' => 'Detector de humo',
+            'Unit' => 'Pieza',
+            'UnitCode' => 'H87',
+            'UnitPrice' => 1500.0,
+            'Subtotal' => 1500.0,
+            'Taxes' => [
+               [
+                   'Total' => 240.0,
+                   'Name' => 'IVA',
+                   'Base' => 1500.00,
+                   'Rate' => 0.16,
+                   'IsRetention' => false,
+                   'IsFederalTax'=> true
+               ],
+            ],
+            'Total' => 1740.00,
+        ],
+    ],
+    'Relations'=> [
+        'Type'=> "01",
+        'Cfdis'=> [[ 'Uuid'=> '27568D31-7E57-442F-BA77-798CBF30BD7D' ]]
+    ],
+];
+
+$result = $facturama->post('2/cfdis', $params);
+
+printf('<pre>%s<pre>', var_export($result, true));
+```
+
+### CFDI 3.3 - Tipo Traslado
+### CFDI 3.3 - Tipo Recepción de Pagos
+### CFDI 3.3 - Tipo Nomina
+### CFDI 3.3 - Tipo Retenciones e Información de pagos
 
 ## Cancelar CFDI
 Consulta la guía en el siguiente link: https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion
