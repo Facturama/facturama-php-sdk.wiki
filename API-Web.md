@@ -147,7 +147,7 @@ printf('<pre>%s<pre>', var_export($result, true));
 ```
 
 ## CFDI 3.3
-### CFDI 3.3 - Tipo Ingreso
+### Tipo Ingreso
 
 ```php
 $params = [
@@ -194,7 +194,7 @@ $result = $facturama->post('2/cfdis', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
-### CFDI 3.3 - Tipo Egreso
+### Tipo Egreso
 
 ```php
 $params = [
@@ -243,7 +243,7 @@ $result = $facturama->post('2/cfdis', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
-### CFDI 3.3 - Tipo Traslado
+### Tipo Traslado
 
 
 
@@ -252,7 +252,7 @@ printf('<pre>%s<pre>', var_export($result, true));
 ### CFDI 3.3 - Tipo Retenciones e Información de pagos
 
 ## CFDI 4.0
-### CFDI 4.0 Tipo Ingreso
+### Tipo Ingreso
 
 ```php
 $params = [
