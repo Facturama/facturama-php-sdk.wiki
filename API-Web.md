@@ -286,9 +286,9 @@ printf('<pre>%s<pre>', var_export($result, true));
 
 
 
-### CFDI 3.3 - Tipo Recepción de Pagos
-### CFDI 3.3 - Tipo Nomina
-### CFDI 3.3 - Tipo Retenciones e Información de pagos
+### Tipo Recepción de Pagos
+### Tipo Nomina
+### Tipo Retenciones e Información de pagos
 
 ## CFDI 4.0
 ### Tipo Ingreso
