@@ -56,6 +56,6 @@ El string resultante está basado en la codificación base64 (cHJ1ZWJhczpwcnVlYm
 
 [Ejemplo CFDI 4.0](https://github.com/Facturama/facturama-php-sdk/wiki/API-Web#cfdi-40)
 
-## Descargar XML o PDF
+## 5- Descargar XML o PDF
 
 [Ejemplo](https://github.com/Facturama/facturama-php-sdk/wiki/API-Web#descargar-factura)
