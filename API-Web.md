@@ -146,6 +146,45 @@ $result = $facturama->delete('Product/'.$clientId);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
+## Lugares de Expedición
+
+### Crear nueva sucursal (branch office)
+
+```php
+$params = 
+[
+    
+    "Name"=> "El sauce",
+    "Description"=> "Sucursal del sauce, enfocada en la distribución de agua en garrafón",
+    "Address"=> 
+    [
+        "Street"=> "Av. del Sauce",
+        "ExteriorNumber"=> "120",
+        "InteriorNumber"=> "",
+        "Neighborhood"=> "Las Flores",
+        "ZipCode"=> "78116",
+        "Locality"=> "",
+        "Municipality"=> "San Luis Potosi",
+        "State"=> "San Luis Potosi",
+        "Country"=> "México"
+    ]
+    
+];
+$result = $facturama->get('api/BranchOffice', $params);
+printf('<pre>%s<pre>', var_export($result, true));
+```
+
+
+### Listar sucursales
+
+```php
+
+$params = [];
+$result = $facturama->get('api/BranchOffice', $params);
+printf('<pre>%s<pre>', var_export($result, true));
+
+```
+
 ## CFDI 3.3
 ### Tipo Ingreso
 
