@@ -86,7 +86,7 @@ printf('<pre>%s<pre>', var_export($result, true));
 
 ```
 
-## Creación de un CFDI 3.3
+## Creación de un CFDI 4.0
 
 ```php
 $params = [
