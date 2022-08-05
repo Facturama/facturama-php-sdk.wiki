@@ -282,14 +282,6 @@ $result = $facturama->post('2/cfdis', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
-### Tipo Traslado
-
-
-
-### Tipo Recepción de Pagos
-### Tipo Nomina
-### Tipo Retenciones e Información de pagos
-
 ## CFDI 4.0
 ### Tipo Ingreso
 
