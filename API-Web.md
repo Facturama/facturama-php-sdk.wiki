@@ -325,7 +325,7 @@ $params = [
             'UnitPrice' => 50.0,
             'Quantity' => 2.0,
             'Subtotal' => 100.0,
-            "ObjetoImp" => "02",
+            "TaxObject" => "02",
             'Taxes' => [
                [
                    'Total' => 16.0,
