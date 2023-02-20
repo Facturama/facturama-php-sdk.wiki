@@ -240,4 +240,21 @@ printf('<pre>%s<pre>', var_export($result, true));
 ```
 
 
+## Enviar por correo electronico
+
+```php
+$body = [];
+$params = [
+'cfdiType' => 'issuedLite',
+'cfdiId' => 'zDNrtSAUBl08mjCn44GnEg2',
+'email' => 'destinatario@tu_dominio.mx',
+'subject'=>'', //Datos en el asunto del correo (dejar en blanco para mostrar datos por default)
+'comments'=>'', //Mensaje en el cuerpo del correo (dejar en blanco para mostrar datos por default)
+'issuerEmail'=>'correo_emisor@ejemplo.com'
+];
+
+$result = $facturama->post('Cfdi', $body, $params);
+
+printf('<pre>%s<pre>', var_export($result, true));
+```
 
