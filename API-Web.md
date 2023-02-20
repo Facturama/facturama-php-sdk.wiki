@@ -243,9 +243,9 @@ $params = [
     'PaymentForm' => '03',
     'PaymentMethod' => 'PUE',
     'Receiver' => [
-           'Rfc' => 'XAXX010101000',
-           'Name' => 'RADIAL SOFTWARE SOLUTIONS',
-           'CfdiUse' => 'P01',
+           'Rfc' => 'URE180429TM6',
+           'Name' => 'UNIVERSIDAD ROBOTICA ESPAÑOLA',
+           'CfdiUse' => 'G03',
          ],
     'Items' => [
        [
@@ -257,7 +257,6 @@ $params = [
             'UnitPrice' => 50.0,
             'Quantity' => 2.0,
             'Subtotal' => 100.0,
-
             'Taxes' => [
                [
                    'Total' => 16.0,
@@ -289,9 +288,9 @@ $params = [
     'PaymentForm' => '03',
     'PaymentMethod' => 'PUE',
     'Receiver' => [
-           'Rfc' => 'XAXX010101000',
-           'Name' => 'PUBLICO GENERAL',
-           'CfdiUse' => 'G02',
+           'Rfc' => 'URE180429TM6',
+           'Name' => 'UNIVERSIDAD ROBOTICA ESPAÑOLA',
+           'CfdiUse' => 'G03',
          ],
     'Items' => [
        [
@@ -383,7 +382,7 @@ $params = [
         ],
     ],
 ];
-//CFDI 4.0 - Tipo Ingreso
+
 $result = $facturama->post('3/cfdis', $params);
 
 printf('<pre>%s<pre>', var_export($result, true));
@@ -393,10 +392,30 @@ printf('<pre>%s<pre>', var_export($result, true));
 ## Cancelar CFDI
 Consulta la guía en el siguiente link: https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion
 
-Datos en parametros:
+Datos en parámetros:
 type=(issued | payroll)
 motive=(01 | 02 | 03 | 04)
-uuidReplacement=(UUID | null)
+
+```php
+
+$CfdiId = 'sniJoQdMCaa1c3M_7TLjIQ2';
+$params = [
+    'type' => 'issued',
+    'motive'=>'02',
+];
+
+$result = $facturama->delete('Cfdi/'.$CfdiId, $params);
+printf('<pre>%s<pre>', var_export($result, true));
+```
+
+## Cancelar CFDI  usando UUID de remplazo
+Consulta la guía en el siguiente link: https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion
+
+Datos en parámetros:
+
+ type=(issued | payroll)
+ motive=(01 | 02 | 03 | 04)
+ uuidReplacement=(UUID | null)
 
 
 ```php
@@ -405,12 +424,15 @@ $CfdiId = 'sniJoQdMCaa1c3M_7TLjIQ2';
 $params = [
     'type' => 'issued',
     'motive'=>'01',
-    'uuidReplacement'=>'null'
+    'uuidReplacement'=>'d8e34bab-5bd4-4788-bde2-1428dc469e10'
 ];
 
 $result = $facturama->delete('Cfdi/'.$CfdiId, $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
+
+
+
 ## Descargar factura
 
 ```php
@@ -451,6 +473,33 @@ $params = [
 $result = $facturama->get('/Cfdi', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
+
+
+## Filtrar CFDis
+```php
+$params = [
+        'type'=>'issuedLite',
+        'folioStart'=>'',
+        'folioEnd'=>'',
+        'rfc'=>'',
+        'dateStart'=>'',
+        'dateEnd'=>'',
+        'status'=>'all',
+        'OrderNumber'=>'',
+        'taxEntityName'=>'',
+        'idBranch'=>'',
+        'serie'=>'',
+        'id'=>'',
+        'invoiceType'=>'',
+        'paymentMethod'=>'',
+        'rfcIssuer'=>'',
+        'page'=>'0',
+        ];
+
+$result = $facturama->get('/Cfdi', $params);
+printf('<pre>%s<pre>', var_export($result, true));
+```
+
 ## Enviar CFDI por email
 ```php
 $body = [];
