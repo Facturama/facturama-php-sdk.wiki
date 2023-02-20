@@ -10,20 +10,26 @@ require __DIR__.'/../../vendor/autoload.php';
 $facturama = new Facturama\Client('USER', 'PASSWORD');
 
 $params = [
-  'Address' => [
-    'Street' => 'St One ',
-    'ExteriorNumber' => '15',
-    'InteriorNumber' => '12',
-    'Neighborhood' => 'Lower Manhattan, ',
-    'ZipCode' => 'sample string 5',
-    'Locality' => 'sample string 6',
-    'Municipality' => 'sample string 7',
-    'State' => 'sample string 8',
-    'Country' => 'MX',
+  'Id'=>'',
+    'Rfc' => 'CACX7605101P8',
+    'Name' => 'XOCHILT CASAS CHAVEZ',
+    'Email' => 'test@facturma.com',
+    'FiscalRegime'=>'601',
+    'CfdiUse'=>'G03',
+    'TaxZipCode'=>'10740',
+    'TaxResidence'=> '10740',
+    'NumRegIdTrib'=> '131494-1055',
+    'Address' => [
+        'Street' => 'Calle de Pruebas',
+        'ExteriorNumber' => '123',
+        'InteriorNumber' => '456',
+        'Neighborhood' => 'Colombia',
+        'ZipCode' => '10740',
+        'Locality' => 'Mexico',
+        'Municipality' => 'Mexico Mun',
+        'State' => 'Cd de Mexico',
+        'Country' => 'MX',
   ],
-  'Rfc' => 'XEXX010101000',
-  'Name' => 'Test Test',
-  'Email' => 'test@facturma.com',
 ];
 $result = $facturama->post('Client', $params);
 
@@ -35,6 +41,25 @@ printf('<pre>%s<pre>', var_export($result, true));
 ```php
 $params = [];
 $result = $facturama->get('Client', $params);
+printf('<pre>%s<pre>', var_export($result, true));
+```
+
+### Listar Clientes de forma paginada
+
+Parametros utlizados:
+
+    start - Indice del registro - Valores permitidos (0 .. n < = 100)
+    lenght - tamaño de registro mostrado - Valores permitidos (1 .. 100)
+    search - Buscar por palabra clave
+
+```php
+$params = 
+[
+'search'=>'',
+'start'=>'1',
+'length'=>'100'
+];
+$result = $facturama->get('Clients', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
 
@@ -54,22 +79,25 @@ $clientId='g_9TsFvMW4Dsbm6FEhHy7g2';
 
 $body = [
   'Id' => $clientId,
-  'CfdiUse' => '',
-  'Rfc' => 'XEXX010101000',
-  'Name' => 'Test Tes',
-  'Email' => 'test@facturma.com',
-  'Address' => [
-    'Street' => 'St One',
-    'ExteriorNumber' => '123',
-    'InteriorNumber' => '123',
-    'Neighborhood' => 'Lowe Manhattan',
-    'ZipCode' => '00000',
-    'Locality' => 'Sample string',
-    'Municipality' => 'Sample string',
-    'State' => 'Sample string',
-    'Country' => 'MX',
-  ]
-
+  'Rfc' => 'CACX7605101P8',
+    'Name' => 'XOCHILT CASAS CHAVEZ',
+    'Email' => 'test@facturma.com',
+    'FiscalRegime'=>'601',
+    'CfdiUse'=>'G03',
+    'TaxZipCode'=>'10740',
+    'TaxResidence'=> '10740',
+    'NumRegIdTrib'=> '131494-1055',
+    'Address' => [
+        'Street' => 'Calle de Pruebas',
+        'ExteriorNumber' => '123',
+        'InteriorNumber' => '456',
+        'Neighborhood' => 'Colombia',
+        'ZipCode' => '10740',
+        'Locality' => 'Mexico',
+        'Municipality' => 'Mexico Mun',
+        'State' => 'Cd de Mexico',
+        'Country' => 'MX',
+  ],
 ];
 
 $result = $facturama->put('Client/'.$clientId, $body);
@@ -127,6 +155,22 @@ $params = [];
 $result = $facturama->get('Product', $params);
 printf('<pre>%s<pre>', var_export($result, true));
 ```
+
+### Listar Productos de forma paginada
+
+Parámetros utlizados:
+
+    start - Indice del registro - Valores permitidos (0 .. n < = 100)
+    lenght - tamaño de registro mostrado - Valores permitidos (1 .. 100)
+    search - Buscar por palabra clave
+
+```php
+$params = [];
+
+$result = $facturama->get('Products', $params);
+printf('<pre>%s<pre>', var_export($result, true));
+```
+
 
 ### Obtener producto por ID
 
