@@ -41,15 +41,19 @@ $params = [
     "PaymentMethod"=> "PUE",
     "Issuer" =>
     [
-        "FiscalRegime" => "626",
-        "Rfc" => "EKU9003173C9",
-        "Name" => "Entidad Emisora"
+        "Rfc"=> "URE180429TM6",
+        "CfdiUse"=> "CP01",
+        "Name"=> "UNIVERSIDAD ROBOTICA ESPAÑOLA",
+        "FiscalRegime"=> "601",
+        "TaxZipCode"=> "65000"
     ],
     "Receiver" =>
     [
-        "Name" => "Entidad receptora",
-        "CfdiUse" => "G01",
-        "Rfc" => "XAXX010101000"
+        "Rfc"=> "OÑO120726RX3",
+        "CfdiUse"=> "G03",
+        "Name"=> "ORGANICOS ÑAVEZ OSORIO",
+        "FiscalRegime"=> "601",
+        "TaxZipCode" => "32040",
     ],
     "Items" =>
     [
@@ -168,13 +172,29 @@ $CfdiId='9DLXTRINxFpHGLGEDWu23g2';
 $params = 
 [
     'motive'=>'02',
-    'uuidReplacement'=>'null'
 ];
 
 $result = $facturama->delete('api-lite/cfdis/'.$CfdiId, $params);
 printf('<pre>%s<pre>', var_export($result, true));
 
 ```
+
+## Cancelar CFDI con UUID de reemplazo
+
+```php
+$CfdiId='9DLXTRINxFpHGLGEDWu23g2';
+
+$params = 
+[
+    'motive'=>'02',
+    'uuidReplacement'=>'27CCB224-E1C2-4B55-AACE-18AA4165FF12'
+];
+
+$result = $facturama->delete('api-lite/cfdis/'.$CfdiId, $params);
+printf('<pre>%s<pre>', var_export($result, true));
+
+```
+
 
 ## Descarga xml
 ```php
@@ -190,5 +210,34 @@ fwrite($myfile, base64_decode(end($result)));
 fclose($myfile);
 printf('<pre>%s<pre>', var_export(true));
 ```
+
+## Listar CFDI Paginados
+
+```php
+$params = [
+        'type'=>'issuedLite',
+        'folioStart'=>'',
+        'folioEnd'=>'',
+        'rfc'=>'',
+        'dateStart'=>'',
+        'dateEnd'=>'',
+        'status'=>'all',
+        'OrderNumber'=>'',
+        'taxEntityName'=>'',
+        'idBranch'=>'',
+        'serie'=>'',
+        'id'=>'',
+        'invoiceType'=>'',
+        'paymentMethod'=>'',
+        'rfcIssuer'=>'',
+        'page'=>'0',
+
+        ];
+
+$result = $facturama->get('/cfdi', $params);
+printf('<pre>%s<pre>', var_export($result, true));
+
+```
+
 
 
