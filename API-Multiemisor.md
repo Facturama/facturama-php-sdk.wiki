@@ -186,7 +186,7 @@ $CfdiId='9DLXTRINxFpHGLGEDWu23g2';
 
 $params = 
 [
-    'motive'=>'02',
+    'motive'=>'01',
     'uuidReplacement'=>'27CCB224-E1C2-4B55-AACE-18AA4165FF12'
 ];
 
