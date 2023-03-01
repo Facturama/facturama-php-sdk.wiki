@@ -478,7 +478,7 @@ printf('<pre>%s<pre>', var_export($result, true));
 ## Filtrar CFDis
 ```php
 $params = [
-        'type'=>'issuedLite',
+        'type'=>'issued',
         'folioStart'=>'',
         'folioEnd'=>'',
         'rfc'=>'',
