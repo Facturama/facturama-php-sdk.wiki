@@ -389,6 +389,60 @@ printf('<pre>%s<pre>', var_export($result, true));
 
 ```
 
+### Tipo Egreso
+
+```php
+
+<?php
+    require _DIR_.'/../vendor/autoload.php';
+    $facturama = new Facturama\Client('user', 'password');
+    $params = [
+        'CfdiType' => 'E',
+        'NameId' => '1',
+        'ExpeditionPlace' => '26015',
+        'PaymentForm' => '01',
+        'PaymentMethod' => 'PUE',
+        'PaymentConditions' => 'Condición',
+        'Decimals' => '2',
+        'Currency' => 'MXN',
+        'Receiver' => [
+            'Name' => 'KARLA FUENTE NOLASCO',
+            'CfdiUse' => 'G03',
+            'Rfc' => 'FUNK671228PH6',
+            'FiscalRegime' => '626',
+            'TaxZipCode' => '83200'
+        ],
+        'Items' => [
+            [
+                 'ProductCode' => '10101504',
+                 'IdentificationNumber' => 'EDL',
+                 'Description' => 'Estudios de viabilidad',
+                 'Unit' => 'NO APLICA',
+                 'UnitCode' => 'MTS',
+                 'UnitPrice' => 50.0,
+                 'Quantity' => 2.0,
+                 'Subtotal' => 100.0,
+                 "TaxObject" => "02",
+                 'Taxes' => [
+                    [
+                        'Total' => 16.0,
+                        'Name' => 'IVA',
+                        'Base' => 100.0,
+                        'Rate' => 0.16,
+                        'IsRetention' => false,
+                    ],
+                 ],
+                 'Total' => 116.0,
+             ],
+         ],
+    ];
+    $result = $facturama->post('3/cfdis', $params);
+    printf('<pre>%s<pre>', var_export($result, true));
+?>
+
+```
+
+
 ## Cancelar CFDI
 Consulta la guía en el siguiente link: https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion
 
