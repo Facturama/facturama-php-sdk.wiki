@@ -393,9 +393,6 @@ printf('<pre>%s<pre>', var_export($result, true));
 
 ```php
 
-<?php
-    require _DIR_.'/../vendor/autoload.php';
-    $facturama = new Facturama\Client('user', 'password');
     $params = [
         'CfdiType' => 'E',
         'NameId' => '1',
@@ -436,9 +433,9 @@ printf('<pre>%s<pre>', var_export($result, true));
              ],
          ],
     ];
+
     $result = $facturama->post('3/cfdis', $params);
     printf('<pre>%s<pre>', var_export($result, true));
-?>
 
 ```
 
