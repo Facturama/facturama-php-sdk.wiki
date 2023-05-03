@@ -444,32 +444,32 @@ printf('<pre>%s<pre>', var_export($result, true));
 ```php
 
     $params = [
-        "Receiver" => [
-            "Name" => "UNIVERSIDAD ROBOTICA ESPAÑOLA",
-            "CfdiUse" => "CP01",
-            "Rfc" => "URE180429TM6",
-            "FiscalRegime" => "601",
-            "TaxZipCode" => "65000"
+        'Receiver' => [
+            'Name' => 'UNIVERSIDAD ROBOTICA ESPAÑOLA',
+            'CfdiUse' => 'CP01',
+            'Rfc' => 'URE180429TM6',
+            'FiscalRegime' => '601',
+            'TaxZipCode' => '65000'
         ], 
-        "CfdiType" => "P",
-        "NameId" => "14",
-        "ExpeditionPlace" => "26015",                        
-        "Complemento" => [
-            "Payments" => [[
-                "Date" => "2018-04-05T05:00:00",
-                "PaymentForm" => "01",
-                "Currency" => "MXN",
-                "Amount" => "1200",
-                "ObjetoImp" => "01",
-                "RelatedDocuments" => [[
-                    "Uuid" => "F884C787-EEA6-4720-874D-B5048DB8F960",                    
-                    "Folio" => "100032007",
-                    "Currency" => "MXN",
-                    "PaymentMethod" => "PUE",
-                    "PartialityNumber" => "1",
-                    "PreviousBalanceAmount" => "1200",
-                    "AmountPaid" => "1200",
-                    "TaxObject" => "01"
+        'CfdiType' => 'P',
+        'NameId' => '14',
+        'ExpeditionPlace' => '26015',                        
+        'Complemento' => [
+            'Payments' => [[
+                'Date' => '2018-04-05T05:00:00',
+                'PaymentForm' => '01',
+                'Currency' => 'MXN',
+                'Amount' => '1200',
+                'ObjetoImp' => '01',
+                'RelatedDocuments' => [[
+                    'Uuid' => 'F884C787-EEA6-4720-874D-B5048DB8F960',                    
+                    'Folio' => '100032007',
+                    'Currency' => 'MXN',
+                    'PaymentMethod' => 'PUE',
+                    'PartialityNumber' => '1',
+                    'PreviousBalanceAmount' => '1200',
+                    'AmountPaid' => '1200',
+                    'TaxObject' => '01'
                     ]]
                 ]]
             ]
