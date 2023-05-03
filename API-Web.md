@@ -360,27 +360,27 @@ $params = [
         ]
     ],
     'Items' => [
-       [
-            'ProductCode' => '10101504',
-            'IdentificationNumber' => 'EDL',
-            'Description' => 'Estudios de viabilidad',
-            'Unit' => 'NO APLICA',
-            'UnitCode' => 'MTS',
-            'UnitPrice' => 50.0,
-            'Quantity' => 2.0,
-            'Subtotal' => 100.0,
-            "TaxObject" => "02",
-            'Taxes' => [
-               [
-                   'Total' => 16.0,
-                   'Name' => 'IVA',
-                   'Base' => 100.0,
-                   'Rate' => 0.16,
-                   'IsRetention' => false,
-               ],
+           [
+                'ProductCode' => '10101504',
+                'IdentificationNumber' => 'EDL',
+                'Description' => 'Estudios de viabilidad',
+                'Unit' => 'NO APLICA',
+                'UnitCode' => 'MTS',
+                'UnitPrice' => 50.001000,
+                'Quantity' => 2.0,
+                'Subtotal' => 100.002000,
+                'TaxObject' => '02',
+                'Taxes' => [
+                   [
+                       'Total' => 16.000320,
+                       'Name' => 'IVA',
+                       'Base' => 100.002000,
+                       'Rate' => 0.160000,
+                       'IsRetention' => false,
+                   ],
+                ],
+                'Total' => 116.00232,
             ],
-            'Total' => 116.0,
-        ],
     ],
 ];
 
