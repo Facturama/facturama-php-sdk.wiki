@@ -342,7 +342,7 @@ printf('<pre>%s<pre>', var_export($result, true));
     printf('<pre>%s<pre>', var_export($result, true));
 
 ```
-
+## Complementos del comprobante
 ### Complemento de Pago
 
 ```php
