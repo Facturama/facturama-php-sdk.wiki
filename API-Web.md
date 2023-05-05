@@ -384,7 +384,7 @@ printf('<pre>%s<pre>', var_export($result, true));
 
 
 ```
-### Factura de Comercio Exterior
+###Comercio Exterior
 
 ```php
    
