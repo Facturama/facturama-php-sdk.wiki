@@ -384,6 +384,109 @@ printf('<pre>%s<pre>', var_export($result, true));
 
 
 ```
+### Factura de Comercio Exterior
+
+```php
+   
+   $params = [
+        "Receiver" => [
+            "Name" => "JOSE ALBERTO LOPEZ CAMARILLO",
+            "CfdiUse" => "S01",
+            "Rfc" => "XEXX010101000",
+            "FiscalRegime" => "616",
+            "TaxRegistrationNumber" => "123456789",
+            "TaxResidence" => "USA",
+            "TaxZipCode" => "78116",
+        ],
+        "CfdiType" => "I",
+        "NameId" => "26",
+        "ExpeditionPlace" => "78116",
+        "PaymentForm" => "01",
+        "PaymentMethod" => "PUE",
+        "Exportation" => "02",
+        "Items" => [
+            [
+                "IdentificationNumber" => "CX-000988",
+                "Quantity" => "1",
+                "ProductCode" => "44121706",
+                "UnitCode" => "DPC",
+                "Unit" => "PIEZA",
+                "TaxObject" => "02",
+                "Description" => "Es un lapiz",
+                "UnitPrice" => "100",
+                "Subtotal" => "100.00",
+                "Taxes" => [
+                    [
+                        "Name" => "IVA",
+                        "Rate" => 0.16,
+                        "Total" => 16,
+                        "Base" => 100,
+                        "IsRetention" => "false",
+                    ],
+                ],
+                "Total" => 116.0,
+            ],
+        ],
+        "Complemento" => [
+            "ForeignTrade" => [
+                "Issuer" => [
+                    "Address" => [
+                        "Street" => "Cañada de Gomez",
+                        "ExteriorNumber" => "110",
+                        "InteriorNumber" => "A",
+                        "Reference" => "-",
+                        "Municipality" => "028",
+                        "State" => "SLP",
+                        "Country" => "MEX",
+                        "ZipCode" => "78216",
+                    ],
+                ],
+                "Receiver" => [
+                    "Address" => [
+                        "Street" => "Thompson Drive",
+                        "ExteriorNumber" => "3994",
+                        "InteriorNumber" => "A",
+                        "Locality" => "Oakland",
+                        "Municipality" => "028",
+                        "State" => "CA",
+                        "Country" => "USA",
+                        "ZipCode" => "94612",
+                    ],
+                ],
+                "Commodity" => [
+                    [
+                        "SpecificDescriptions" => [
+                            [
+                                "Brand" => "Volkswagen",
+                                "Model" => "Polo",
+                                "SubModel" => "GTI",
+                                "SerialNumber" => "4556789542156",
+                            ],
+                        ],
+                        "IdentificationNumber" => "CX-000988",
+                        "TariffFraction" => "9609100100",
+                        "CustomsQuantity" => "1",
+                        "CustomsUnit" => "06",
+                        "CustomsUnitValue" => 10.6,
+                    ],
+                ],
+                "OperationType" => "2",
+                "RequestCode" => "A1",
+                "OriginCertificate" => "true",
+                "Incoterm" => "CFR",
+                "Subdivision" => 1,
+                "ExchangeRateUSD" => 17.906,
+                "TotalUSD" => 1,
+                "OriginCertificateNumber" => "20001000000300022817",
+                "Observations" => "sample string 8",
+            ],
+        ],
+    ];
+
+    $result = $facturama->post('3/cfdis', $params);
+    printf('<pre>%s<pre>', var_export($result, true));
+
+```
 
 
 ## Cancelar CFDI
