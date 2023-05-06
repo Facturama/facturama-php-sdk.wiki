@@ -12,7 +12,7 @@
     printf('<pre>%s<pre>', var_export($result, true));
 ?>
 ```
-### Sucursales
+### Lugares de Expedición
 ```php
 <?php
     require _DIR_.'/vendor/autoload.php';
