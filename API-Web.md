@@ -12,6 +12,18 @@
     printf('<pre>%s<pre>', var_export($result, true));
 ?>
 ```
+### Sucursales
+```php
+<?php
+    require _DIR_.'/vendor/autoload.php';
+    $facturama = new Facturama\Client('user', 'password');
+
+    $params = [];
+
+    $result = $facturama->get('api/BranchOffice', $params);
+    printf('<pre>%s<pre>', var_export($result, true));
+?>
+```
 
 ## Clientes
 ### Crear Nuevo Cliente
