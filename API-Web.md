@@ -1,4 +1,18 @@
 # Operaciones generales del CFDI
+## Perfil 
+### Plan de Suscripción
+```php
+<?php
+
+    require _DIR_.'/vendor/autoload.php';
+    $facturama = new Facturama\Client('user', 'password');
+
+    $params = [];
+
+    $result = $facturama->get('api/suscriptionPlan/', $params);
+    printf('<pre>%s<pre>', var_export($result, true));
+?>
+```
 
 ## Clientes
 ### Crear Nuevo Cliente
