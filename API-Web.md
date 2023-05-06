@@ -3,7 +3,6 @@
 ### Plan de Suscripción
 ```php
 <?php
-
     require _DIR_.'/vendor/autoload.php';
     $facturama = new Facturama\Client('user', 'password');
 
