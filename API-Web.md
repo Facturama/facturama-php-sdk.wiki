@@ -487,7 +487,52 @@ printf('<pre>%s<pre>', var_export($result, true));
     printf('<pre>%s<pre>', var_export($result, true));
 
 ```
+### Donativa
 
+```php
+
+    $params = [
+        $params = [
+        "CfdiType" => "I",	
+        "Date" => "2023-05-05T13:46:00",
+        "ExpeditionPlace" => "26015",
+        "NameId" => "9",
+        "PaymentForm" => "12",
+        "PaymentMethod" => "PUE",
+        "Complemento"  => [
+            "Donation"  => [
+                "AuthorizationDate"  => "30/01/2019",
+                "AuthorizationNumber"  => "B400-05-08-2014-005",
+                "Legend" => "El comprobante es un donativo"
+            ]
+        ],
+        "Items" => [
+            [
+                "Description" => "Cobija de lana y algodon",
+                "IdProduct" => "LNzPKg5ydGCdkPAr8W1v7Q2",
+                "ProductCode" => "20102000",
+                "IdentificationNumber" => "FP114",
+                "Quantity" => "3",
+                "Subtotal" => "3000",
+                "Total" => "3000",
+                "Unit" => "NO APLICA",
+                "UnitCode" => "EA",
+                "UnitPrice" => "1000",
+                "TaxObject" => "01"
+            ],
+        ],
+        "Receiver" => [
+            "CfdiUse" => "S01",		
+            "Name" => "Abarrotes del centro",
+            "Rfc" => "XAXX010101000",
+            "TaxZipCode" => "26015",
+            "FiscalRegime" => "616"
+        ],
+    ];
+
+    $result = $facturama->post('3/cfdis', $params);
+    printf('<pre>%s<pre>', var_export($result, true));
+```
 
 ## Cancelar CFDI
 Consulta la guía en el siguiente link: https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion
