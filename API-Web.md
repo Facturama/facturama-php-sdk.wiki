@@ -559,6 +559,156 @@ printf('<pre>%s<pre>', var_export($result, true));
     printf('<pre>%s<pre>', var_export($result, true));
 ```
 
+### Carta Porte (Tipo Ingreso)
+
+```php
+ $facturama = new Facturama\Client('user', 'password');
+
+		$params = [
+        'ExpeditionPlace' => '26015',
+        'NameId' => 33,
+        'CfdiType' => 'I',
+        'Currency' => 'MXN',
+        'PaymentForm' => '99',
+        'PaymentMethod' => 'PPD',
+        'Receiver' => [
+            'Rfc' => 'XAXX010101000',
+            'Name' => 'PUBLICO GENERAL',
+            'CfdiUse' => 'S01',
+            'FiscalRegime' => '616',
+            'TaxZipCode' => '26015'
+        ],
+        'Items' => [
+            [
+
+                'ProductCode' => '78101800',
+                'Description' => 'Transporte de carga por carretera',
+                'UnitCode' => 'E48',
+                'UnitPrice' => 1500,
+                'Quantity' => 1,
+                'Subtotal' => 1500,
+                'TaxObject' =>'02',
+                'Taxes' => [
+                    [
+                        'Name' => 'IVA',
+                        'Base' => 1500,
+                        'Rate' => 0.16,
+                        'Total' => 240,
+                        'IsRetention' => false
+                    ],
+                    [
+                        'Name' => 'IVA RET',
+                        'Base' => 240,
+                        'Rate' => 0.04,
+                        'Total' => 9.6,
+                        'IsRetention' => true
+                    ]
+                ],
+                'Total' => 1730.4
+            ]
+                    
+        ],
+        'Complemento' => [
+            'CartaPorte20' => [
+                'TranspInternac' => 'No',
+                'Ubicaciones' => [
+                    [
+                        'TipoUbicacion' => 'Origen',
+                        'RFCRemitenteDestinatario' => 'EKU9003173C9',
+                        'FechaHoraSalidaLlegada' => '25/11/2021',
+                        'DistanciaRecorrida' => 1,
+                        'Domicilio' => [
+                            'Calle' => 'Puebla No.1 ',
+                            'CodigoPostal' => '28239',
+                            'Colonia' => '0342',
+                            'Estado' => 'COL',
+                            'Municipio' => '007',
+                            'Localidad' => '02',
+                            'Pais' => 'MEX'
+                        ]
+                    ],
+                    [
+                        'TipoUbicacion' => 'Destino',
+                        'RFCRemitenteDestinatario' => 'IVD920810GU2',
+                        'FechaHoraSalidaLlegada' => '25/11/2021',
+                        'DistanciaRecorrida' => 1,
+                        'Domicilio' => [
+                            'Calle' => 'Morelos No.1 ',
+                            'CodigoPostal' => '28219',
+                            'Colonia' => '0575',
+                            'Estado' => 'COL',
+                            'Municipio' => '007',
+                            'Localidad' => '02',
+                            'Pais' => 'MEX'
+                        ]
+                    ]
+                ],
+                'Mercancias' => [
+                    'UnidadPeso' => 'KGM',
+                    'Mercancia' => [
+                        [
+                            'Cantidad' => '1',
+                            'BienesTransp' => '10101500',
+                            'Descripcion' => 'Animales vivos de granja',
+                            'ClaveUnidad' => 'KGM',
+                            'PesoEnKg' => '1'
+                        ]
+                    ],
+                    'Autotransporte' => [
+                        'PermSCT' => 'TPAF01',
+                        'NumPermisoSCT' => '123abc',
+                        'Seguros' => [
+                            'AseguraRespCivil' => 'Seguros SA',
+                            'PolizaRespCivil' => '123123'
+                        ],
+                        'IdentificacionVehicular' => [
+                            'AnioModeloVM' => '1990',
+                            'ConfigVehicular' => 'C2R3',
+                            'PlacaVM' => 'XXX000'
+                        ],
+                        'Remolques' => [
+                            [
+                                'SubTipoRem' => 'CTR001',
+                                'Placa' => '21132h'
+                            ]
+                        ]
+                    ]
+                ],
+                'FiguraTransporte' => [
+                    [
+                        'TipoFigura' => '01',
+                        'RFCFigura' => 'GARH990725QI7',
+                        'NombreFigura' => 'Hegar',
+                        'NumLicencia' => '000001'
+                    ],
+                    [
+                        'TipoFigura' => '02',
+                        'RFCFigura' => 'GARH990725QI7',
+                        'NombreFigura' => 'Hegar Jose',
+                        'PartesTransporte' => [
+                            [
+                                'ParteTransporte' => 'PT01'
+                            ]                    
+                        ],
+                        'Domicilio' => [
+                            'Calle' => 'Morelos No.1 ',
+                            'CodigoPostal' => '28219',
+                            'Colonia' => '0575',
+                            'Estado' => 'COL',
+                            'Municipio' => '007',
+                            'Localidad' => '02',
+                            'Pais' => 'MEX'
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    ];
+
+    $result = $facturama->post('3/cfdis', $params);
+    printf('<pre>%s<pre>', var_export($result, true));
+```
+
 ## Cancelar CFDI
 Consulta la guía en el siguiente link: https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion
 
