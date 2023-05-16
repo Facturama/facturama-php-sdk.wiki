@@ -563,7 +563,7 @@ printf('<pre>%s<pre>', var_export($result, true));
 
 ```php
 
-    $facturama = new Facturama\Client('gabrieltest', 'LoyolaTest');
+    $facturama = new Facturama\Client('user', 'password');
 
     $params = [
         'ExpeditionPlace' => '26015',
