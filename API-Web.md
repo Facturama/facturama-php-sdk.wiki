@@ -709,7 +709,109 @@ printf('<pre>%s<pre>', var_export($result, true));
     $result = $facturama->post('3/cfdis', $params);
     printf('<pre>%s<pre>', var_export($result, true));
 ```
+## Nómina
 
+```php
+<?php
+    require __DIR__.'/vendor/autoload.php';
+    
+    $facturama = new Facturama\Client('user', 'password');
+
+    $params = [
+        'NameId' => 1,
+        'ExpeditionPlace' => '26015',
+        'CfdiType' => 'N',
+        'PaymentMethod' => 'PUE',
+        'Folio' => 100,
+        'Receiver' => [
+            'Rfc' => 'CACX7605101P8',
+            'Name' => 'XOCHILT CASAS CHAVEZ',
+            'CfdiUse' => 'CN01',
+            'FiscalRegime' => '605',
+            'TaxZipCode' => '10740'
+        ],
+        'Complemento' => [
+            'Payroll' => [
+                'Type' => 'O',
+                'PaymentDate' => '2023-05-10T13:43:59.4011985-06:00',
+                'InitialPaymentDate' => '2023-05-10T13:43:59.4011985-06:00',
+                'FinalPaymentDate' => '2023-05-10T13:43:59.4011985-06:00',
+                'DaysPaid' => 5,
+                'Issuer' => [
+                    'EmployerRegistration' => 'B5510768108'
+                ],
+                'Employee' => [
+                    'Curp' => 'AAAA110313HCMLNS09',
+                    'SocialSecurityNumber' => '1234567890',
+                    'StartDateLaborRelations' => '2019-01-15T13:43:59.3952019-06:00',
+                    'ContractType' => '01',
+                    'RegimeType' => '02',
+                    'Unionized' => true,
+                    'TypeOfJourney' => '01',
+                    'EmployeeNumber' => '012345672ST',
+                    'Department' => 'Software and Deployments',
+                    'Position' => 'Developer',
+                    'PositionRisk' => '1',
+                    'FrequencyPayment' => '01',
+                    'Bank' => 'SANTANDER',
+                    'BankAccount' => '1234567890',
+                    'BaseSalary' => 1,
+                    'DailySalary' => 1,
+                    'FederalEntityKey' => 'SLP'
+                ],
+                'Perceptions' => [
+                    'Details' => [
+                        [
+                            'PerceptionType' => '001',
+                            'Code' => '00500',
+                            'Description' => 'Salario Diario',
+                            'TaxedAmount' => 4,
+                            'ExemptAmount' => 5
+                        ]
+                    ]
+                ],
+                'Deductions' => [
+                    'Details' => [
+                        [
+                            'DeduccionType' => '001',
+                            'Code' => 'IMSS',
+                            'Description' => 'Seguridad Social',
+                            'Amount' => 4
+                        ],
+                        [
+                            'DeduccionType' => '002',
+                            'Code' => 'ISR',
+                            'Description' => 'Impuesto Sobre la Renta',
+                            'Amount' => 2
+                        ],
+                        [
+                            'DeduccionType' => '003',
+                            'Code' => 'RETIRO',
+                            'Description' => 'Aportacion a retiro',
+                            'Amount' => 1
+                        ]
+                    ]
+                ],
+                'OtherPayments' => [
+                    [
+                        'OtherPaymentType' => '002',
+                        'Code' => '00101',
+                        'Description' => 'otro pago',
+                        'Amount' => 110,
+                        'EmploymentSubsidy' => [
+                            'Amount' => 110
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    
+    ];
+
+    $result = $facturama->post('3/cfdis', $params);
+    printf('<pre>%s<pre>', var_export($result, true));
+?>
+```
 ## Cancelar CFDI
 Consulta la guía en el siguiente link: https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion
 
