@@ -562,9 +562,10 @@ printf('<pre>%s<pre>', var_export($result, true));
 ### Carta Porte (Tipo Ingreso)
 
 ```php
- $facturama = new Facturama\Client('user', 'password');
 
-		$params = [
+    $facturama = new Facturama\Client('gabrieltest', 'LoyolaTest');
+
+    $params = [
         'ExpeditionPlace' => '26015',
         'NameId' => 33,
         'CfdiType' => 'I',
