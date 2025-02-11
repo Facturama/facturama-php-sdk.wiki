@@ -18,7 +18,7 @@ $lstNameIds = $facturama->post('api-lite/csds', $params );
 ```
 
 
-## Cargar CSDs
+## Actualizar CSDs
 
 ```php
 $rfc = 'EKU9003173C9';
